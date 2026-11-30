@@ -1,5 +1,11 @@
 # @open-slide/core
 
+## 2.6.1
+
+### Patch Changes
+
+- [#677](https://github.com/open-slide/open-slide/pull/677) [`374f1db`](https://github.com/open-slide/open-slide/commit/374f1dbf9325ae8db9cb501df6119f0ff21783cd) Thanks [@1weiho](https://github.com/1weiho)! - Redesign the reasoning slider as a tactile capsule with a springy knob and rubber-band ends.
+
 ## 2.6.0
 
 ### Minor Changes
