@@ -28,9 +28,6 @@ const FONT_LINK_ID = `osd-webfont-${SLIDE_ID}`;
 const STYLE_ID = `osd-styles-${SLIDE_ID}`;
 const KEYFRAMES = `
 @keyframes fw-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
-@keyframes fw-fade { from { opacity: 0 } to { opacity: 1 } }
-@keyframes fw-rise { from { transform: scaleY(0) } to { transform: scaleY(1) } }
-@keyframes fw-grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 `;
 
 if (typeof document !== 'undefined') {
@@ -65,8 +62,6 @@ const YELLOW = '#F8DA7E';
 const BLUE = '#8DBDEB';
 const PINK = '#F6C3CF';
 const GREEN = '#A6D4B2';
-const HIGHLIGHT = '#FCE38A';
-
 const TINT_YELLOW = '#FBF3DB';
 const TINT_BLUE = '#E7F3F8';
 const TINT_PINK = '#FAF1F5';
@@ -145,13 +140,7 @@ const Mark = ({ size = 24 }: { size?: number }) => (
   </svg>
 );
 
-const Footer = ({
-  brand = '2026 年度工作成果',
-  label = 'AI 分析平台 × 新管理平台 × 健康行動GO',
-}: {
-  brand?: string;
-  label?: string;
-}) => {
+const Footer = ({ brand = '2026工作成果' }: { brand?: string }) => {
   const { current, total } = useSlidePageNumber();
   const pad2 = (n: number) => String(n).padStart(2, '0');
   return (
@@ -173,7 +162,6 @@ const Footer = ({
       <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <Mark size={24} />
         <span style={{ color: INK, fontWeight: 700, letterSpacing: '-0.015em' }}>{brand}</span>
-        <span style={{ marginLeft: 8 }}>{label}</span>
       </span>
       <span>
         {pad2(current)} / {pad2(total)}
@@ -202,22 +190,6 @@ const Eyebrow = ({ children }: { children: ReactNode }) => (
   >
     {children}
   </div>
-);
-
-const Highlight = ({ children, color = HIGHLIGHT }: { children: ReactNode; color?: string }) => (
-  <span
-    style={{
-      background: color,
-      borderRadius: '6px 12px 8px 14px',
-      padding: '2px 8px',
-      margin: '0 2px',
-      color: INK_HEX,
-      WebkitBoxDecorationBreak: 'clone',
-      boxDecorationBreak: 'clone',
-    }}
-  >
-    {children}
-  </span>
 );
 
 const TintCard = ({
@@ -449,61 +421,17 @@ const Cover: Page = () => {
   const live = useIsActivePage();
   return (
     <Frame>
-      <div style={{ ...abs(X0, 100), ...row, gap: 14 }}>
-        <Mark size={30} />
-        <span style={{ fontSize: 28, fontWeight: 720, letterSpacing: '-0.02em' }}>
-          年度產品與技術交付回顧
-        </span>
-      </div>
       <div style={abs(X0, 224, 900)}>
         <h1 style={{ ...headline(132), fontSize: 'var(--osd-size-hero)' }}>
           2026
           <br />
-          年度工作成果
+          工作成果
         </h1>
-      </div>
-      <p
-        style={{
-          ...abs(X0, 560, 820),
-          margin: 0,
-          fontSize: 34,
-          lineHeight: 1.55,
-          color: BODY,
-        }}
-      >
-        從上半年管理平台 AI 分析底座建置，到下半年新管理平台、
-        <Highlight>UPLAIAPI 與健康行動GO</Highlight> 的規模化交付。
-      </p>
-      <div style={{ ...abs(X0, 770, 820), display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <div style={{ fontSize: 24, color: SOFT }}>
-          上半年：AI 分析六大管理模組 × 放行報告即時分析 API
-        </div>
-        <div style={{ fontSize: 24, color: SOFT }}>
-          下半年：新管理平台 × AI 進階優化 × UPLAIAPI 客製排程 × 健康行動GO
-        </div>
       </div>
       <CoverArt live={live} />
     </Frame>
   );
 };
-
-const MetricSummaryCard = ({
-  x,
-  value,
-  title,
-  sub,
-}: {
-  x: number;
-  value: string;
-  title: string;
-  sub: string;
-}) => (
-  <div style={{ ...abs(x, 286, 396), borderTop: `2px solid ${INK_HEX}`, paddingTop: 22 }}>
-    <div style={{ ...headline(96), letterSpacing: '-0.04em' }}>{value}</div>
-    <div style={{ marginTop: 14, fontSize: 28, fontWeight: 700, color: INK }}>{title}</div>
-    <div style={{ marginTop: 8, fontSize: 23, lineHeight: 1.45, color: BODY }}>{sub}</div>
-  </div>
-);
 
 const HalfYearItem = ({ text }: { text: string }) => (
   <div style={{ ...row, alignItems: 'flex-start', gap: 14, fontSize: 28, lineHeight: 1.45 }}>
@@ -511,73 +439,6 @@ const HalfYearItem = ({ text }: { text: string }) => (
     <span style={{ color: INK }}>{text}</span>
   </div>
 );
-
-const AnnualOverview: Page = () => {
-  const live = useIsActivePage();
-  return (
-    <Frame>
-      <Eyebrow>年度總覽 · 2026</Eyebrow>
-      <h2 style={{ ...abs(X0, 162, W), ...headline(76) }}>
-        上半年打底 AI 核心，下半年全面擴展平台與體驗
-      </h2>
-
-      <MetricSummaryCard
-        x={120}
-        value="06"
-        title="AI 管理核心模組"
-        sub="模型、代理人、指令、報告、排程與成本"
-      />
-      <MetricSummaryCard
-        x={548}
-        value="07"
-        title="新管理平台功能"
-        sub="橫跨系統、文件推播、預約與檢驗設定"
-      />
-      <MetricSummaryCard
-        x={976}
-        value="04"
-        title="AI 分析進階優化"
-        sub="正測隔離、Excel 匯出、Tab UI 與雙指令比較"
-      />
-      <MetricSummaryCard
-        x={1404}
-        value="04"
-        title="健康行動GO 項目"
-        sub="Lite App、商城切換、歸因與採檢預約"
-      />
-
-      <CircleDoodle x={98} y={292} w={210} h={124} live={live} delay={0.35} />
-
-      <TintCard tint={TINT_BLUE} style={abs(X0, 560, 816, 360)}>
-        <div style={{ ...row, justifyContent: 'space-between', marginBottom: 22 }}>
-          <TagPill label="H1 · 上半年" bg="#FFFFFF" />
-          <span style={{ fontSize: 24, fontWeight: 650, color: NOTE }}>核心能力建置</span>
-        </div>
-        <h3 style={{ margin: '0 0 22px', fontSize: 38, fontWeight: 760, color: INK }}>
-          管理平台 AI 分析功能與即時串接
-        </h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <HalfYearItem text="建置 AI 模型、代理人、指令、報告、排程與成本 6 大管理功能" />
-          <HalfYearItem text="串接 SQL Procedure 與 API，醫生開啟放行報告立即觸發分析" />
-        </div>
-      </TintCard>
-
-      <TintCard tint={TINT_GREEN} style={abs(984, 560, 816, 360)}>
-        <div style={{ ...row, justifyContent: 'space-between', marginBottom: 22 }}>
-          <TagPill label="H2 · 下半年" bg="#FFFFFF" />
-          <span style={{ fontSize: 24, fontWeight: 650, color: OK }}>規模化與體驗升級</span>
-        </div>
-        <h3 style={{ margin: '0 0 22px', fontSize: 38, fontWeight: 760, color: INK }}>
-          新平台建設、AI 進階優化與行動服務
-        </h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <HalfYearItem text="新管理平台 4 大模組上線，優化 AI 正測隔離、匯出與 Tab/比較體驗" />
-          <HalfYearItem text="推出 UPLAIAPI 客製化背景排程，並完成健康行動GO 4 項重點功能" />
-        </div>
-      </TintCard>
-    </Frame>
-  );
-};
 
 const H1DividerArt = ({ live }: { live: boolean }) => (
   <Ink width={660} height={600} style={abs(1120, 220)}>
@@ -608,144 +469,15 @@ const H1Divider: Page = () => {
   const live = useIsActivePage();
   return (
     <Frame>
-      <Eyebrow>Part 01 · 上半年工作成果</Eyebrow>
+      <Eyebrow>上半年</Eyebrow>
       <div style={abs(X0, 240, 920)}>
         <h2 style={headline(112)}>
-          打造 AI 檢驗
+          管理平台 AI
           <br />
-          分析核心底座
+          分析功能
         </h2>
       </div>
-      <p
-        style={{
-          ...abs(X0, 540, 820),
-          margin: 0,
-          fontSize: 34,
-          lineHeight: 1.55,
-          color: BODY,
-        }}
-      >
-        串接同仁設計的 AI 分析資料表與 SQL Procedure，從管理端建置完整的
-        <Highlight>參數、提示詞與報告維運體系</Highlight>，並打通放行報告即時 AI 解讀。
-      </p>
-      <div style={{ ...abs(X0, 770), ...row, gap: 20 }}>
-        <TagPill label="01 · 管理平台 6 大 AI 功能" bg={TINT_BLUE} />
-        <TagPill label="02 · 放行報告即時分析 API" bg={TINT_GREEN} />
-      </div>
       <H1DividerArt live={live} />
-    </Frame>
-  );
-};
-
-const PipelineStageCard = ({
-  tint,
-  stepLabel,
-  title,
-  desc,
-  detail,
-}: {
-  tint: string;
-  stepLabel: string;
-  title: string;
-  desc: string;
-  detail: string;
-}) => (
-  <TintCard
-    tint={tint}
-    style={{
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'space-between',
-      padding: '38px 40px',
-    }}
-  >
-    <div>
-      <TagPill label={stepLabel} bg="#FFFFFF" />
-      <h3 style={{ margin: '26px 0 18px', fontSize: 40, fontWeight: 780, lineHeight: 1.2 }}>
-        {title}
-      </h3>
-      <p style={{ margin: 0, fontSize: 28, lineHeight: 1.55, color: BODY }}>{desc}</p>
-    </div>
-    <div
-      style={{
-        marginTop: 28,
-        paddingTop: 22,
-        borderTop: `1.5px solid ${RULE}`,
-        fontSize: 25,
-        fontWeight: 650,
-        lineHeight: 1.45,
-        color: INK,
-      }}
-    >
-      {detail}
-    </div>
-  </TintCard>
-);
-
-const H1AiLoop: Page = () => {
-  const live = useIsActivePage();
-  return (
-    <Frame>
-      <Eyebrow>上半年 · 管理平台 AI 分析功能 (1)</Eyebrow>
-      <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>
-        從模型參數、提示詞設計到臨床解讀的閉環
-      </h2>
-      <p style={{ ...abs(X0, 266, 1460), margin: 0, fontSize: 30, lineHeight: 1.45, color: BODY }}>
-        運用同仁設計的 AI 分析相關資料表，提供使用者一站式完成設定、測試調校與日常維運
-      </p>
-
-      <div
-        style={{
-          ...abs(X0, 356, W, 536),
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: 64,
-        }}
-      >
-        <Steps>
-          <Step>
-            <PipelineStageCard
-              tint={TINT_YELLOW}
-              stepLabel="STEP 01 · 資料與模型底座"
-              title="接軌 Azure 最新參數"
-              desc="串接 AI 分析資料表，透過「AI 模型管理」集中管理 Azure 最新模型參數與組態。"
-              detail="包含模組：AI 模型管理"
-            />
-          </Step>
-          <Step>
-            <PipelineStageCard
-              tint={TINT_BLUE}
-              stepLabel="STEP 02 · 提示詞設計與測試"
-              title="共用代理驅動特定指令"
-              desc="設計共用提示詞讓各 AI 指令套用，並允許使用者測試產出結果，持續優化與微調提示詞。"
-              detail="包含模組：AI 代理人管理 × AI 指令管理"
-            />
-          </Step>
-          <Step>
-            <PipelineStageCard
-              tint={TINT_GREEN}
-              stepLabel="STEP 03 · 臨床協助與維運"
-              title="報告解讀與排程成本追蹤"
-              desc="協助醫生解讀檢驗報告，同時透過管理介面查看報告、重啟失敗排程並統計各院所運算成本。"
-              detail="包含模組：報告 × 排程 × 成本管理"
-            />
-          </Step>
-        </Steps>
-      </div>
-
-      <Ink width={44} height={36} style={abs(648, 606)}>
-        <Stroke d="M4 18H38M26 7L38 18L26 29" color={RED_HEX} width={3.6} live={live} delay={0.5} />
-      </Ink>
-      <Ink width={44} height={36} style={abs(1228, 606)}>
-        <Stroke
-          d="M4 18H38M26 7L38 18L26 29"
-          color={RED_HEX}
-          width={3.6}
-          live={live}
-          delay={0.75}
-        />
-      </Ink>
     </Frame>
   );
 };
@@ -804,7 +536,6 @@ const ModuleIcon = ({
 const AiModuleCard = ({
   x,
   y,
-  num,
   title,
   desc,
   tint,
@@ -812,7 +543,6 @@ const AiModuleCard = ({
 }: {
   x: number;
   y: number;
-  num: string;
   title: string;
   desc: string;
   tint: string;
@@ -820,18 +550,6 @@ const AiModuleCard = ({
 }) => (
   <TintCard tint={tint} style={{ ...abs(x, y, 536, 304), padding: '30px 36px' }}>
     <div style={{ ...row, justifyContent: 'space-between', marginBottom: 18 }}>
-      <span
-        style={{
-          fontSize: 22,
-          fontWeight: 750,
-          color: RED_HEX,
-          background: '#FFFFFF',
-          padding: '6px 14px',
-          borderRadius: 999,
-        }}
-      >
-        {num}
-      </span>
       <ModuleIcon kind={icon} />
     </div>
     <h3 style={{ margin: '0 0 12px', fontSize: 36, fontWeight: 760, color: INK }}>{title}</h3>
@@ -841,78 +559,68 @@ const AiModuleCard = ({
 
 const H1AiModules: Page = () => (
   <Frame>
-    <Eyebrow>上半年 · 管理平台 AI 六大新功能</Eyebrow>
-    <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>
-      完整涵蓋模型、提示詞、維運與成本追蹤
-    </h2>
+    <Eyebrow>上半年</Eyebrow>
+    <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>管理平台 AI 分析功能</h2>
+    <p style={{ ...abs(X0, 252, W), margin: 0, fontSize: 28, lineHeight: 1.4, color: BODY }}>
+      透過同仁設計的 AI 分析相關資料表，設計管理平台新功能。
+    </p>
+    <p style={{ ...abs(X0, 292, W), margin: 0, fontSize: 28, lineHeight: 1.4, color: BODY }}>
+      協助醫生解讀檢驗報告，並讓使用者測試提示詞產生結果，以便後續優化和微調。
+    </p>
 
     <AiModuleCard
       x={120}
-      y={288}
-      num="01"
+      y={342}
       title="AI 模型管理"
-      desc="管理 Azure 最新的模型參數，確保檢驗分析維持最佳模型配置。"
+      desc="管理 Azure 最新的模型參數。"
       tint={TINT_BLUE}
       icon="model"
     />
     <AiModuleCard
       x={692}
-      y={288}
-      num="02"
+      y={342}
       title="AI 代理人管理"
-      desc="設計共用提示詞，讓不同的 AI 指令可以統一套用與複用。"
+      desc="設計共用提示詞，讓不同的 AI 指令可以套用。"
       tint={TINT_YELLOW}
       icon="agent"
     />
     <AiModuleCard
       x={1264}
-      y={288}
-      num="03"
+      y={342}
       title="AI 指令管理"
-      desc="設計執行特定工作（如檢驗報告解讀）的提示詞並測試微調。"
+      desc="設計提示詞，讓 AI 代理人執行特定工作，如檢驗報告解讀。"
       tint={TINT_GREEN}
       icon="prompt"
     />
 
     <AiModuleCard
       x={120}
-      y={620}
-      num="04"
+      y={650}
       title="AI 報告管理"
-      desc="提供使用者集中查看與檢閱 AI 分析報告產出的資料內容。"
+      desc="提供使用者查看 AI 分析報告的資料。"
       tint={TINT_PINK}
       icon="report"
     />
     <AiModuleCard
       x={692}
-      y={620}
-      num="05"
+      y={650}
       title="AI 排程管理"
-      desc="協助追蹤與重啟執行失敗的 AI 分析排程，降低人工介入成本。"
+      desc="協助重啟執行失敗的 AI 分析排程。"
       tint={TINT_BLUE}
       icon="retry"
     />
     <AiModuleCard
       x={1264}
-      y={620}
-      num="06"
+      y={650}
       title="AI 成本管理"
-      desc="統計並追蹤各院所目前所花費的 AI 運算成本，掌控資源消耗。"
+      desc="統計並追蹤各院所目前所花費的 AI 運算成本。"
       tint={TINT_YELLOW}
       icon="cost"
     />
   </Frame>
 );
 
-const FlowStepRow = ({
-  num,
-  title,
-  desc,
-}: {
-  num: string;
-  title: string;
-  desc: string;
-}) => (
+const FlowStepRow = ({ title, desc }: { title: string; desc: string }) => (
   <div
     style={{
       display: 'flex',
@@ -922,23 +630,6 @@ const FlowStepRow = ({
       borderTop: `1.5px solid ${RULE}`,
     }}
   >
-    <div
-      style={{
-        width: 50,
-        height: 50,
-        borderRadius: 14,
-        background: TINT_YELLOW,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontSize: 22,
-        fontWeight: 780,
-        color: INK,
-        flexShrink: 0,
-      }}
-    >
-      {num}
-    </div>
     <div>
       <div style={{ fontSize: 28, fontWeight: 750, color: INK, marginBottom: 6 }}>{title}</div>
       <div style={{ fontSize: 25, lineHeight: 1.45, color: BODY }}>{desc}</div>
@@ -946,110 +637,68 @@ const FlowStepRow = ({
   </div>
 );
 
-const TrendBar = ({
-  x,
-  height,
-  label,
-  fill,
-  live,
-  delay,
-}: {
-  x: number;
-  height: number;
-  label: string;
-  fill: string;
-  live: boolean;
-  delay: number;
-}) => (
-  <div style={{ ...abs(x, 380 - height, 72, height + 40), textAlign: 'center' }}>
-    <div
-      style={{
-        width: 72,
-        height,
-        borderRadius: '14px 14px 6px 6px',
-        background: fill,
-        border: `2.5px solid ${INK_HEX}`,
-        transformOrigin: 'bottom center',
-        animation: live ? `fw-rise 0.65s ${EASE_OUT} ${delay}s both` : undefined,
-      }}
-    />
-    <div style={{ marginTop: 10, fontSize: 20, fontWeight: 650, color: BODY }}>{label}</div>
-  </div>
-);
+const H1ReleaseApi: Page = () => (
+  <Frame>
+    <Eyebrow>上半年</Eyebrow>
+    <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>AI 分析用 API</h2>
 
-const H1ReleaseApi: Page = () => {
-  const live = useIsActivePage();
-  return (
-    <Frame>
-      <Eyebrow>上半年 · 管理平台 AI 分析功能 (2)</Eyebrow>
-      <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>
-        放行報告即時串接：開啟即回傳 AI 解讀
-      </h2>
+    <div style={abs(X0, 294, 880)}>
+      <Steps>
+        <Step>
+          <FlowStepRow title="SQL Procedure" desc="透過同仁設計的 AI 分析相關 SQL Procedure。" />
+        </Step>
+        <Step>
+          <FlowStepRow title="開發 AI 分析用 API" desc="串接管理平台的放行報告管理功能。" />
+        </Step>
+        <Step>
+          <FlowStepRow
+            title="醫生開啟報告後"
+            desc="系統立即呼叫 API 執行 AI 分析報告並回傳分析結果。"
+          />
+        </Step>
+        <Step>
+          <FlowStepRow
+            title="病患歷年檢驗項目數據變化"
+            desc="協助醫生了解病患歷年檢驗項目數據變化。"
+          />
+        </Step>
+      </Steps>
+    </div>
 
-      <div style={abs(X0, 294, 880)}>
-        <Steps>
-          <Step>
-            <FlowStepRow
-              num="01"
-              title="資料與 SQL Procedure 對接"
-              desc="透過同仁設計的 AI 分析相關 SQL Procedure，穩定擷取檢驗結構化資料。"
-            />
-          </Step>
-          <Step>
-            <FlowStepRow
-              num="02"
-              title="開發 AI 分析專用 API"
-              desc="建置高效能分析 API 服務，串接管理平台「放行報告管理」功能。"
-            />
-          </Step>
-          <Step>
-            <FlowStepRow
-              num="03"
-              title="開啟報告立即呼叫分析"
-              desc="醫生開啟報告後系統立即呼叫 API 執行分析，即時回傳 AI 解讀結果。"
-            />
-          </Step>
-          <Step>
-            <FlowStepRow
-              num="04"
-              title="掌握病患歷年數據變化"
-              desc="綜合比對病患歷年檢驗項目數據走勢，輔助醫生快速判讀臨床異常。"
-            />
-          </Step>
-        </Steps>
+    <TintCard tint={TINT_BLUE} style={abs(1060, 294, 740, 626)}>
+      <div style={{ ...row, justifyContent: 'space-between', marginBottom: 16 }}>
+        <TagPill label="放行報告管理" bg="#FFFFFF" />
+        <span style={{ fontSize: 22, fontWeight: 650, color: NOTE }}>AI 分析</span>
       </div>
-
-      <TintCard tint={TINT_BLUE} style={abs(1060, 294, 740, 626)}>
-        <div style={{ ...row, justifyContent: 'space-between', marginBottom: 16 }}>
-          <TagPill label="臨床即時情境示意" bg="#FFFFFF" />
-          <span style={{ fontSize: 22, fontWeight: 650, color: NOTE }}>歷年檢驗數據變化</span>
+      <div style={{ ...row, justifyContent: 'center', height: 420 }}>
+        <div
+          style={{
+            width: 260,
+            height: 320,
+            padding: 32,
+            boxSizing: 'border-box',
+            border: `2.5px solid ${INK_HEX}`,
+            borderRadius: 24,
+            background: '#FFFFFF',
+          }}
+        >
+          <div style={{ height: 28, width: '72%', borderRadius: 8, background: YELLOW }} />
+          <div style={{ height: 12, marginTop: 38, borderRadius: 6, background: TRACK }} />
+          <div
+            style={{ height: 12, width: '82%', marginTop: 18, borderRadius: 6, background: TRACK }}
+          />
+          <div
+            style={{ height: 12, width: '64%', marginTop: 18, borderRadius: 6, background: TRACK }}
+          />
+          <div style={{ height: 74, marginTop: 30, borderRadius: 12, background: TINT_BLUE }} />
         </div>
-        <div style={{ position: 'relative', height: 420 }}>
-          <div style={{ ...abs(20, 380, 620, 3), background: TRACK }} />
-          <TrendBar x={64} height={130} label="2023" fill="#FFFFFF" live={live} delay={0.3} />
-          <TrendBar x={198} height={175} label="2024" fill="#FFFFFF" live={live} delay={0.42} />
-          <TrendBar x={332} height={225} label="2025" fill={YELLOW} live={live} delay={0.54} />
-          <TrendBar x={466} height={280} label="2026" fill={PINK} live={live} delay={0.66} />
-          <Ink width={620} height={360} style={abs(20, 20)}>
-            <Stroke
-              d="M80 230C180 205 270 165 368 125S470 72 520 55"
-              color={RED_HEX}
-              width={4.2}
-              live={live}
-              delay={0.75}
-              dur={0.8}
-            />
-            <Sparkle x={535} y={48} s={0.95} fill={YELLOW} />
-          </Ink>
-        </div>
-        <div style={{ marginTop: 18, fontSize: 26, lineHeight: 1.45, color: INK }}>
-          開啟報告後自動整合歷年檢驗變化，
-          <Highlight>縮短醫生跨年度查閱數據的時間</Highlight>。
-        </div>
-      </TintCard>
-    </Frame>
-  );
-};
+      </div>
+      <div style={{ marginTop: 18, fontSize: 26, lineHeight: 1.45, color: INK }}>
+        病患歷年檢驗項目數據變化
+      </div>
+    </TintCard>
+  </Frame>
+);
 
 const H2DividerArt = ({ live }: { live: boolean }) => (
   <Ink width={660} height={600} style={abs(1120, 220)}>
@@ -1078,38 +727,16 @@ const H2Divider: Page = () => {
   const live = useIsActivePage();
   return (
     <Frame>
-      <Eyebrow>Part 02 · 下半年工作成果</Eyebrow>
+      <Eyebrow>下半年</Eyebrow>
       <div style={abs(X0, 240, 920)}>
-        <h2 style={headline(112)}>
-          平台擴展與
-          <br />
-          臨床體驗升級
-        </h2>
-      </div>
-      <p
-        style={{
-          ...abs(X0, 540, 820),
-          margin: 0,
-          fontSize: 34,
-          lineHeight: 1.55,
-          color: BODY,
-        }}
-      >
-        下半年同步推進 <Highlight>四大產品主軸</Highlight>
-        ：建置新管理平台、深化 AI 穩定度與介面體驗、擴充 UPLAIAPI 客製排程，並推動健康行動GO 功能落地。
-      </p>
-      <div style={{ ...abs(X0, 770), ...row, gap: 16 }}>
-        <TagPill label="新管理平台" bg={TINT_BLUE} />
-        <TagPill label="AI 優化升級" bg={TINT_YELLOW} />
-        <TagPill label="UPLAIAPI" bg={TINT_PINK} />
-        <TagPill label="健康行動GO" bg={TINT_GREEN} />
+        <h2 style={headline(112)}>下半年工作成果</h2>
       </div>
       <H2DividerArt live={live} />
     </Frame>
   );
 };
 
-const PlatformSubItem = ({ title, desc }: { title: string; desc: string }) => (
+const PlatformSubItem = ({ title }: { title: string }) => (
   <div
     style={{
       display: 'flex',
@@ -1121,10 +748,7 @@ const PlatformSubItem = ({ title, desc }: { title: string; desc: string }) => (
     }}
   >
     <CheckBullet />
-    <div>
-      <div style={{ fontSize: 28, fontWeight: 740, color: INK }}>{title}</div>
-      <div style={{ marginTop: 4, fontSize: 23, lineHeight: 1.4, color: BODY }}>{desc}</div>
-    </div>
+    <div style={{ fontSize: 28, fontWeight: 740, color: INK }}>{title}</div>
   </div>
 );
 
@@ -1133,53 +757,34 @@ const PlatformRightCard = ({
   tint,
   moduleName,
   featureName,
-  desc,
 }: {
   top: number;
   tint: string;
   moduleName: string;
   featureName: string;
-  desc: string;
 }) => (
   <TintCard tint={tint} style={{ ...abs(940, top, 860, 194), padding: '26px 36px' }}>
     <div style={{ ...row, justifyContent: 'space-between', marginBottom: 10 }}>
       <TagPill label={moduleName} bg="#FFFFFF" />
-      <span style={{ fontSize: 22, fontWeight: 650, color: BODY }}>新管理平台模組</span>
     </div>
-    <div style={{ fontSize: 34, fontWeight: 760, color: INK, marginBottom: 6 }}>{featureName}</div>
-    <div style={{ fontSize: 25, lineHeight: 1.4, color: BODY }}>{desc}</div>
+    <div style={{ fontSize: 34, fontWeight: 760, color: INK }}>{featureName}</div>
   </TintCard>
 );
 
 const H2NewPlatform: Page = () => (
   <Frame>
-    <Eyebrow>下半年 · 新管理平台功能開發</Eyebrow>
-    <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>
-      四大業務模組建構新版營運管理後台
-    </h2>
+    <Eyebrow>下半年</Eyebrow>
+    <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>新管理平台功能開發</h2>
 
     <TintCard tint={TINT_BLUE} style={{ ...abs(X0, 288, 780, 632), padding: '32px 36px' }}>
       <div style={{ ...row, justifyContent: 'space-between', marginBottom: 16 }}>
         <TagPill label="系統管理" bg="#FFFFFF" />
-        <span style={{ fontSize: 22, fontWeight: 650, color: NOTE }}>4 項核心功能</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 18 }}>
-        <PlatformSubItem
-          title="功能選單管理功能"
-          desc="維護新管理平台導覽選單結構與項目顯示階層"
-        />
-        <PlatformSubItem
-          title="首頁列表設定功能"
-          desc="設定首頁列表內容區塊、顯示狀態與排序配置"
-        />
-        <PlatformSubItem
-          title="首頁列表圖片上傳功能"
-          desc="提供首頁列表視覺圖片上傳與即時替換作業"
-        />
-        <PlatformSubItem
-          title="使用者管理功能"
-          desc="建立與維護後台使用者帳號與管理角色權限"
-        />
+        <PlatformSubItem title="功能選單管理功能" />
+        <PlatformSubItem title="首頁列表設定功能" />
+        <PlatformSubItem title="首頁列表圖片上傳功能" />
+        <PlatformSubItem title="使用者管理功能" />
       </div>
     </TintCard>
 
@@ -1188,21 +793,18 @@ const H2NewPlatform: Page = () => (
       tint={TINT_YELLOW}
       moduleName="文件管理"
       featureName="APP 推播訊息設定功能"
-      desc="統一設定與維護 APP 推播通知文案與發送配置，強化用戶訊息觸達。"
     />
     <PlatformRightCard
       top={507}
       tint={TINT_GREEN}
       moduleName="預約與掛號管理"
       featureName="診所營運日設定"
-      desc="彈性的診所營業與排休日維護機制，確保線上掛號與預約時段準確。"
     />
     <PlatformRightCard
       top={726}
       tint={TINT_PINK}
       moduleName="檢驗設定模組"
       featureName="檢驗分類維護"
-      desc="標準化維護各項檢驗分類架構，便於檢驗項目歸類與後續查找設定。"
     />
   </Frame>
 );
@@ -1233,40 +835,32 @@ const H2AiOps: Page = () => {
   const live = useIsActivePage();
   return (
     <Frame>
-      <Eyebrow>下半年 · 管理平台 AI 分析功能優化 (1/2)</Eyebrow>
-      <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>
-        強化正測資料隔離與 Excel 報表匯出
-      </h2>
+      <Eyebrow>下半年</Eyebrow>
+      <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>管理平台 AI 分析功能優化</h2>
 
       <TintCard tint={TINT_BLUE} style={{ ...abs(X0, 296, 816, 624), padding: '34px 40px' }}>
         <div style={{ ...row, justifyContent: 'space-between', marginBottom: 18 }}>
-          <TagPill label="環境資料隔離" bg="#FFFFFF" />
-          <span style={{ fontSize: 22, fontWeight: 650, color: NOTE }}>測試 × 正式分離</span>
+          <TagPill label="正式／測試" bg="#FFFFFF" />
         </div>
         <h3 style={{ margin: '0 0 22px', fontSize: 36, fontWeight: 780, lineHeight: 1.25 }}>
-          優化正式 / 測試 AI 分析報告產生邏輯
+          優化正式／測試 AI 分析報告的產生邏輯
         </h3>
         <IsolationArt />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 26 }}>
-          <HalfYearItem text="明確區隔正式院所與測試環境報告產生邏輯" />
-          <HalfYearItem text="測試人員驗證調校，不與院所人員資料衝突" />
-          <HalfYearItem text="兼顧正式環境資料純淨度與測試彈性" />
+          <HalfYearItem text="確保測試人員和院所人員產生的資料不會有衝突。" />
         </div>
       </TintCard>
 
       <TintCard tint={TINT_GREEN} style={{ ...abs(984, 296, 816, 624), padding: '34px 40px' }}>
         <div style={{ ...row, justifyContent: 'space-between', marginBottom: 18 }}>
-          <TagPill label="報表匯出作業" bg="#FFFFFF" />
-          <span style={{ fontSize: 22, fontWeight: 700, color: RED_HEX }}>近 2 個月資料</span>
+          <TagPill label="近 2 個月" bg="#FFFFFF" />
         </div>
         <h3 style={{ margin: '0 0 22px', fontSize: 36, fontWeight: 780, lineHeight: 1.25 }}>
-          開發 AI 分析報告匯出 Excel 功能
+          AI 分析報告匯出 Excel 功能
         </h3>
         <ExcelArt />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 26 }}>
-          <HalfYearItem text="提供管理平台一鍵匯出 Excel 分析報表" />
-          <HalfYearItem text="支援透過 Excel 檢視 2 個月內的報告資料" />
-          <HalfYearItem text="便於跨單位追蹤檢核與異常分析留存" />
+          <HalfYearItem text="讓使用者可以透過 Excel 查看 2 個月內的 AI 分析報告資料。" />
         </div>
       </TintCard>
 
@@ -1339,7 +933,7 @@ const DualPromptMockup = () => (
       }}
     >
       <div style={{ fontSize: 21, fontWeight: 760, color: NOTE, marginBottom: 14 }}>
-        AI 指令 A 分析結果
+        AI 分析結果
       </div>
       <div style={{ width: '92%', height: 14, borderRadius: 6, background: TINT_BLUE }} />
       <div
@@ -1359,7 +953,7 @@ const DualPromptMockup = () => (
       }}
     >
       <div style={{ fontSize: 21, fontWeight: 760, color: RED_HEX, marginBottom: 14 }}>
-        AI 指令 B 分析結果
+        AI 分析結果
       </div>
       <div style={{ width: '92%', height: 14, borderRadius: 6, background: TINT_PINK }} />
       <div
@@ -1374,52 +968,38 @@ const DualPromptMockup = () => (
 
 const H2AiUx: Page = () => (
   <Frame>
-    <Eyebrow>下半年 · 管理平台 AI 分析功能優化 (2/2)</Eyebrow>
-    <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>
-      放行頁面 Tab 整合與雙指令並排比較
-    </h2>
+    <Eyebrow>下半年</Eyebrow>
+    <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>管理平台 AI 分析功能優化</h2>
 
     <TintCard tint={TINT_YELLOW} style={{ ...abs(X0, 296, 816, 624), padding: '34px 40px' }}>
       <div style={{ ...row, justifyContent: 'space-between', marginBottom: 18 }}>
-        <TagPill label="報告放行頁面 UX 升級" bg="#FFFFFF" />
-        <span style={{ fontSize: 22, fontWeight: 650, color: BODY }}>單頁切換檢視</span>
+        <TagPill label="報告放行頁面" bg="#FFFFFF" />
       </div>
       <h3 style={{ margin: '0 0 22px', fontSize: 36, fontWeight: 780, lineHeight: 1.25 }}>
-        AI 分析與歷史報告合併成 Tab UI
+        AI 分析和歷史報告 UI 合併成 Tab UI
       </h3>
       <TabUiMockup />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 24 }}>
-        <HalfYearItem text="將報告放行頁面的 AI 分析與歷史報告 UI 整合為單一 Tab 介面" />
-        <HalfYearItem text="讓使用者一鍵切換查看，減少頁面跳轉並優化臨床閱讀體驗" />
+        <HalfYearItem text="讓使用者切換查看。" />
       </div>
     </TintCard>
 
     <TintCard tint={TINT_PINK} style={{ ...abs(984, 296, 816, 624), padding: '34px 40px' }}>
       <div style={{ ...row, justifyContent: 'space-between', marginBottom: 18 }}>
-        <TagPill label="提示詞調校利器" bg="#FFFFFF" />
-        <span style={{ fontSize: 22, fontWeight: 650, color: RED_HEX }}>雙 AI 並排比對</span>
+        <TagPill label="AI 指令比較功能" bg="#FFFFFF" />
       </div>
       <h3 style={{ margin: '0 0 22px', fontSize: 36, fontWeight: 780, lineHeight: 1.25 }}>
-        新增 AI 指令比較功能
+        同時跑兩個 AI 提示詞分析檢驗報告
       </h3>
       <DualPromptMockup />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 24 }}>
-        <HalfYearItem text="支援同時執行兩組 AI 提示詞分析同一份檢驗報告" />
-        <HalfYearItem text="同畫面比對兩個不同 AI 指令的分析結果，加速提示詞評選" />
+        <HalfYearItem text="讓使用者可以同時比對兩個不同 AI 的分析結果。" />
       </div>
     </TintCard>
   </Frame>
 );
 
-const UplaiNode = ({
-  title,
-  sub,
-  bg,
-}: {
-  title: string;
-  sub: string;
-  bg: string;
-}) => (
+const UplaiNode = ({ title, bg }: { title: string; bg: string }) => (
   <div
     style={{
       flex: 1,
@@ -1430,50 +1010,20 @@ const UplaiNode = ({
       boxSizing: 'border-box',
     }}
   >
-    <div style={{ fontSize: 22, fontWeight: 700, color: RED_HEX, marginBottom: 8 }}>{sub}</div>
     <div style={{ fontSize: 30, fontWeight: 760, color: INK, lineHeight: 1.3 }}>{title}</div>
   </div>
-);
-
-const UplaiPillar = ({
-  x,
-  tint,
-  num,
-  title,
-  desc,
-}: {
-  x: number;
-  tint: string;
-  num: string;
-  title: string;
-  desc: string;
-}) => (
-  <TintCard tint={tint} style={{ ...abs(x, 606, 536, 308), padding: '32px 36px' }}>
-    <TagPill label={num} bg="#FFFFFF" />
-    <h3 style={{ margin: '20px 0 12px', fontSize: 34, fontWeight: 760, color: INK }}>{title}</h3>
-    <p style={{ margin: 0, fontSize: 27, lineHeight: 1.5, color: BODY }}>{desc}</p>
-  </TintCard>
 );
 
 const H2UplaiApi: Page = () => {
   const live = useIsActivePage();
   return (
     <Frame>
-      <Eyebrow>下半年 · UPLAIAPI 開發</Eyebrow>
-      <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>
-        客製化排程背景啟動指定對象 AI 分析
-      </h2>
-      <p style={{ ...abs(X0, 260, 1500), margin: 0, fontSize: 30, lineHeight: 1.45, color: BODY }}>
-        於 AI 分析專用 API 新增客製排程能力，支援鎖定特定院所或數名使用者執行背景批次分析
-      </p>
+      <Eyebrow>下半年</Eyebrow>
+      <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>UPLAIAPI - AI 分析用 API</h2>
 
-      <TintCard tint={TINT_BLUE} style={{ ...abs(X0, 342, W, 226), padding: '32px 40px' }}>
+      <TintCard tint={TINT_BLUE} style={{ ...abs(X0, 342, W, 300), padding: '32px 40px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 28, height: '100%' }}>
-          <UplaiNode
-            sub="01 · 對象篩選條件"
-            title="指定院所 ／ 數名特定使用者"
-            bg="#FFFFFF"
-          />
+          <UplaiNode title="指定院所或數名使用者的檢驗報告" bg="#FFFFFF" />
           <Ink width={56} height={36} style={{ flexShrink: 0 }}>
             <Stroke
               d="M4 18H50M38 7L50 18L38 29"
@@ -1483,11 +1033,7 @@ const H2UplaiApi: Page = () => {
               delay={0.35}
             />
           </Ink>
-          <UplaiNode
-            sub="02 · 排程觸發引擎"
-            title="UPLAIAPI 客製化排程"
-            bg={TINT_YELLOW}
-          />
+          <UplaiNode title="客製化排程" bg={TINT_YELLOW} />
           <Ink width={56} height={36} style={{ flexShrink: 0 }}>
             <Stroke
               d="M4 18H50M38 7L50 18L38 29"
@@ -1497,35 +1043,9 @@ const H2UplaiApi: Page = () => {
               delay={0.6}
             />
           </Ink>
-          <UplaiNode
-            sub="03 · 非同步執行"
-            title="背景程式完成檢驗 AI 分析"
-            bg={TINT_GREEN}
-          />
+          <UplaiNode title="啟動背景程式進行 AI 分析" bg={TINT_GREEN} />
         </div>
       </TintCard>
-
-      <UplaiPillar
-        x={120}
-        tint={TINT_YELLOW}
-        num="POINT 01"
-        title="精準指定執行範圍"
-        desc="可針對特定合作院所或鎖定數名特定使用者的檢驗報告，彈性設定分析名單。"
-      />
-      <UplaiPillar
-        x={692}
-        tint={TINT_GREEN}
-        num="POINT 02"
-        title="背景自動穩定運算"
-        desc="由 API 啟動背景程式進行 AI 分析，避免佔用前台即時互動資源。"
-      />
-      <UplaiPillar
-        x={1264}
-        tint={TINT_PINK}
-        num="POINT 03"
-        title="客製排程擴大應用"
-        desc="支援不同院所與專案的排程節奏，補足即時觸發以外的批次分析需求。"
-      />
     </Frame>
   );
 };
@@ -1563,242 +1083,45 @@ const HealthGoIcon = ({ kind }: { kind: 'lite' | 'shop' | 'attr' | 'lab' }) => (
 const HealthGoCard = ({
   x,
   y,
-  num,
   title,
-  desc,
   tint,
   icon,
 }: {
   x: number;
   y: number;
-  num: string;
   title: string;
-  desc: string;
   tint: string;
   icon: 'lite' | 'shop' | 'attr' | 'lab';
 }) => (
   <TintCard tint={tint} style={{ ...abs(x, y, 816, 298), padding: '32px 40px' }}>
     <div style={{ ...row, justifyContent: 'space-between', marginBottom: 16 }}>
-      <TagPill label={num} bg="#FFFFFF" />
       <HealthGoIcon kind={icon} />
     </div>
     <h3 style={{ margin: '0 0 12px', fontSize: 38, fontWeight: 780, color: INK }}>{title}</h3>
-    <p style={{ margin: 0, fontSize: 28, lineHeight: 1.5, color: BODY }}>{desc}</p>
   </TintCard>
 );
 
 const H2HealthGo: Page = () => (
   <Frame>
-    <Eyebrow>下半年 · 健康行動GO</Eyebrow>
-    <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>
-      四大產品與成長功能強化行動端服務
-    </h2>
+    <Eyebrow>下半年</Eyebrow>
+    <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>健康行動GO</h2>
 
-    <HealthGoCard
-      x={120}
-      y={292}
-      num="01 · 輕量體驗"
-      title="Lite App"
-      desc="打造輕量化應用版本，降低開啟與操作負擔，提升行動端流暢度與觸及率。"
-      tint={TINT_BLUE}
-      icon="lite"
-    />
-    <HealthGoCard
-      x={984}
-      y={292}
-      num="02 · 平台過渡"
-      title="新舊商城切換"
-      desc="建立新舊商城雙軌切換機制，確保商務流程平順轉換並維持營運彈性。"
-      tint={TINT_YELLOW}
-      icon="shop"
-    />
-    <HealthGoCard
-      x={120}
-      y={618}
-      num="03 · 成效追蹤"
-      title="行銷社群投放歸因"
-      desc="串接行銷與社群投放歸因邏輯，精準追蹤各推廣管道的導流與轉換表現。"
-      tint={TINT_PINK}
-      icon="attr"
-    />
-    <HealthGoCard
-      x={984}
-      y={618}
-      num="04 · 醫療預約"
-      title="採檢預約"
-      desc="完善線上採檢預約功能，打通用戶於健康行動GO 預約與後續檢驗服務流程。"
-      tint={TINT_GREEN}
-      icon="lab"
-    />
+    <HealthGoCard x={120} y={292} title="Lite App" tint={TINT_BLUE} icon="lite" />
+    <HealthGoCard x={984} y={292} title="新舊商城切換" tint={TINT_YELLOW} icon="shop" />
+    <HealthGoCard x={120} y={618} title="行銷社群投放歸因" tint={TINT_PINK} icon="attr" />
+    <HealthGoCard x={984} y={618} title="採檢預約" tint={TINT_GREEN} icon="lab" />
   </Frame>
 );
-
-const ArchitectureLayerRow = ({
-  top,
-  badge,
-  badgeBg,
-  layerTitle,
-  summary,
-}: {
-  top: number;
-  badge: string;
-  badgeBg: string;
-  layerTitle: string;
-  summary: string;
-}) => (
-  <div
-    style={{
-      ...abs(X0, top, W, 168),
-      borderTop: `1.5px solid ${RULE}`,
-      display: 'flex',
-      alignItems: 'center',
-      gap: 48,
-    }}
-  >
-    <div style={{ width: 390, flexShrink: 0 }}>
-      <TagPill label={badge} bg={badgeBg} />
-      <div style={{ marginTop: 14, fontSize: 34, fontWeight: 780, color: INK }}>{layerTitle}</div>
-    </div>
-    <div style={{ fontSize: 28, lineHeight: 1.55, color: BODY }}>{summary}</div>
-  </div>
-);
-
-const AnnualImpact: Page = () => (
-  <Frame>
-    <Eyebrow>2026 全年綜整</Eyebrow>
-    <h2 style={{ ...abs(X0, 162, W), ...headline(72) }}>
-      從 AI 引擎、營運後台到行動端的完整拼圖
-    </h2>
-
-    <ArchitectureLayerRow
-      top={300}
-      badge="AI 智慧核心層"
-      badgeBg={TINT_BLUE}
-      layerTitle="管理平台 AI × UPLAIAPI"
-      summary="上半年完成 6 大管理模組與放行報告即時分析 API；下半年升級正測資料隔離、2 個月 Excel 匯出、Tab UI 合併、雙指令比較及客製背景排程。"
-    />
-    <ArchitectureLayerRow
-      top={476}
-      badge="營運管理底座層"
-      badgeBg={TINT_YELLOW}
-      layerTitle="新管理平台四大模組"
-      summary="完成系統管理（選單、首頁列表設定與圖片上傳、使用者）、文件管理（APP 推播設定）、預約與掛號（診所營運日）與檢驗分類維護。"
-    />
-    <ArchitectureLayerRow
-      top={652}
-      badge="終端服務觸點層"
-      badgeBg={TINT_GREEN}
-      layerTitle="健康行動GO 行動服務"
-      summary="推動 Lite App、新舊商城切換、行銷社群投放歸因與採檢預約四大項目，強化用戶入口體驗與行銷可追蹤性。"
-    />
-
-    <div
-      style={{
-        ...abs(X0, 856, W),
-        borderTop: `2px solid ${INK_HEX}`,
-        paddingTop: 26,
-        fontSize: 30,
-        fontWeight: 650,
-        color: INK,
-      }}
-    >
-      全年節奏：<Highlight>上半年建置 AI 核心與臨床串接，下半年全面補齊營運工具與多端體驗</Highlight>
-    </div>
-  </Frame>
-);
-
-const ClosingArt = ({ live }: { live: boolean }) => (
-  <Ink width={440} height={440} style={abs(1340, 240)}>
-    <circle cx="220" cy="220" r="175" fill={TINT_YELLOW} stroke="none" />
-    <circle cx="220" cy="220" r="115" fill="#FFFFFF" />
-    <Stroke
-      d="M168 224L204 260L278 176"
-      color={OK}
-      width={7}
-      live={live}
-      delay={0.35}
-      dur={0.75}
-    />
-    <Sparkle x={365} y={96} s={1.15} fill={YELLOW} />
-    <Sparkle x={88} y={335} s={0.95} fill={PINK} />
-    <Sparkle x={380} y={335} s={0.8} fill={GREEN} />
-  </Ink>
-);
-
-const Closing: Page = () => {
-  const live = useIsActivePage();
-  return (
-    <Frame>
-      <Eyebrow>Thank You · 2026 年度工作成果</Eyebrow>
-      <div style={abs(X0, 232, 1140)}>
-        <h2 style={headline(114)}>
-          持續深化醫療 AI
-          <br />
-          與數位健康體驗。
-        </h2>
-      </div>
-      <p
-        style={{
-          ...abs(X0, 540, 960),
-          margin: 0,
-          fontSize: 34,
-          lineHeight: 1.55,
-          color: BODY,
-        }}
-      >
-        感謝各跨團隊夥伴在 AI 資料表、SQL Procedure 開發與測試驗證上的協作支援，
-        使管理平台、UPLAIAPI 與健康行動GO 各項功能順利交付。
-      </p>
-      <div style={{ ...abs(X0, 744), fontSize: 32, fontWeight: 700, color: INK }}>
-        <Highlight>以上為 2026 年度工作成果報告，敬請交流與指教。</Highlight>
-      </div>
-      <ClosingArt live={live} />
-    </Frame>
-  );
-};
 
 export const meta: SlideMeta = {
-  title: '2026 年度工作成果',
+  title: '2026工作成果',
   createdAt: '2026-11-30T05:52:26.007Z',
   theme: 'fieldwork',
 };
 
-export const notes: (string | undefined)[] = [
-  `大家好，今天向各位彙報 2026 年度的整體工作成果。
-今年我們的工作主軸可以分成上下半年兩個階段：上半年聚焦在「管理平台 AI 分析功能」的核心建置與放行報告即時串接；下半年則橫向擴展到「新管理平台功能開發」、「AI 分析進階優化」、「UPLAIAPI 客製化排程」以及「健康行動GO」四大項目。`,
-  `這頁先帶大家看全年的交付全貌。
-今年在功能面上共落地了 6 大 AI 管理核心模組、7 項新管理平台業務功能、4 項 AI 臨床與維運體驗升級，以及 4 大健康行動GO 重點功能。上半年先把 AI 底座與臨床應用串起來，下半年再強化穩定度、新後台與行動端服務。`,
-  `接下來進入 Part 01，分享上半年的工作成果。
-上半年最關鍵的任務，是承接同仁設計的 AI 分析資料表與 SQL Procedure，讓 AI 真正進入檢驗報告解讀與放行的日常流程中。`,
-  `首先看管理平台 AI 分析的功能設計邏輯，我們將它打造成三個環環相扣的階段。
-第一階段接軌資料表並透過 AI 模型管理維護 Azure 最新參數；第二階段結合共用代理人與特定 AI 指令，讓使用者可以直接測試與微調提示詞；第三階段除了協助醫生解讀報告，也同步涵蓋報告查詢、失敗排程重啟與各院所運算成本追蹤。`,
-  `在管理平台上，這套機制具體落實為 6 個功能模組：
-前面三個「模型、代理人、指令管理」負責參數配置與提示詞設計；後面三個「報告、排程、成本管理」則負責結果檢視、重啟失敗任務，以及追蹤各院所花費的 AI 運算成本，讓營運與開發團隊都有完整的控制介面。`,
-  `上半年第二個重點，是透過同仁設計的 SQL Procedure 開發 AI 分析 API，並串接管理平台的「放行報告管理」功能。
-現在醫生只要一開啟放行報告，系統就會立即呼叫 API 執行分析並回傳結果，幫助醫生在判讀當下快速掌握病患歷年檢驗項目的數據變化。`,
-  `介紹完上半年，接著進入 Part 02 下半年工作成果。
-下半年的目標是把平台規模擴大，同時根據實際使用回饋，針對資料安全、報表追蹤、操作介面與背景排程進行全方位優化。`,
-  `首先是「新管理平台」的功能開發，一共完成四大模組。
-左側的系統管理包含功能選單管理、首頁列表設定、圖片上傳與使用者管理；右側則補齊文件管理的 APP 推播訊息設定、預約掛號的診所營運日設定，以及檢驗設定模組的檢驗分類維護，讓新版後台的基礎營運能力更完整。`,
-  `在既有管理平台的 AI 分析功能上，下半年也做了四項重要優化，先看維運面兩項：
-第一是優化正式與測試報告的產生邏輯，確保測試人員調校時不會與院所正式資料衝突；第二是開發 Excel 匯出功能，讓使用者能直接匯出並查看兩個月內的 AI 分析報告資料。`,
-  `接著看使用體驗面的兩項升級：
-左側我們將報告放行頁面的 AI 分析與歷史報告合併成 Tab UI，醫生在同一個頁面就能順暢切換對照；右側則新增 AI 指令比較功能，支援同時跑兩組提示詞分析同一份報告，方便團隊並排評估哪個 AI 提示詞效果最好。`,
-  `除了管理平台即時觸發之外，我們也在 UPLAIAPI 開發了客製化排程功能。
-當需要針對指定院所或數名特定使用者的檢驗報告進行批次處理時，可以透過這套排程啟動背景程式自動執行 AI 分析，兼顧系統負載與客製彈性。`,
-  `最後在終端產品「健康行動GO」方面，下半年推進了四項重點功能：
-包含打造輕量化的 Lite App、建立平順過渡的新舊商城切換機制、串接行銷社群投放歸因以量化推廣成效，以及完善線上採檢預約服務。`,
-  `總結 2026 全年，我們完成了三層式的完整產品拼圖：
-底層有新管理平台 4 大業務模組支撐日常維運，核心層有管理平台 AI 模組與 UPLAIAPI 驅動即時與背景檢驗分析，前端則透過健康行動GO 觸及終端用戶與成長歸因。`,
-  `感謝這一年來在資料表設計、SQL Procedure 開發與測試驗證上密切協作的所有同仁。
-以上是 2026 年度工作成果彙報，歡迎各位提出問題或交流建議，謝謝大家！`,
-];
-
 export default [
   Cover,
-  AnnualOverview,
   H1Divider,
-  H1AiLoop,
   H1AiModules,
   H1ReleaseApi,
   H2Divider,
@@ -1807,6 +1130,4 @@ export default [
   H2AiUx,
   H2UplaiApi,
   H2HealthGo,
-  AnnualImpact,
-  Closing,
 ] satisfies Page[];
