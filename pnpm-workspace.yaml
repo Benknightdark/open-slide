@@ -3,6 +3,14 @@ packages:
   - "packages/*"
   - "packages/core/e2e/fixture"
 
+allowBuilds:
+  '@vgpu/adapter-node': set this to true or false
+  core-js: set this to true or false
+  electron-winstaller: set this to true or false
+  esbuild: set this to true or false
+  msw: set this to true or false
+  webgpu: set this to true or false
+
 onlyBuiltDependencies:
   - electron
 
